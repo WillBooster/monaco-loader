@@ -287,9 +287,9 @@ function configureLoader(
 
 function createRequireConfig(vsBaseUrl: string): MonacoRequireConfig {
   const { fallbackPaths, monaco, monacoEnvironment, ...requireConfig } = currentConfig;
-  void fallbackPaths;
-  void monaco;
-  void monacoEnvironment;
+  fallbackPaths;
+  monaco;
+  monacoEnvironment;
 
   return {
     ...requireConfig,
