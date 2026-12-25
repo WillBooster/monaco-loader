@@ -1,0 +1,23 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Where the Renovate app is installed for all repositories, it skips a fork unless a file with exactly this name (not renovate.jsonc) enables forkProcessing",
+  "extends": ["github>WillBooster/willbooster-configs:renovate.jsonc"],
+  "forkProcessing": "enabled",
+  "customManagers": [
+    {
+      "description": "The default runtime must have the version of the types in package.json",
+      "customType": "regex",
+      "managerFilePatterns": ["/^src/index\\.ts$/"],
+      "matchStrings": ["(?<depName>monaco-editor)@(?<currentValue>\\d+\\.\\d+\\.\\d+)/min/vs"],
+      "datasourceTemplate": "npm"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "A new version changes the runtime that users load, and README.md needs its upgrade notes",
+      "matchPackageNames": ["monaco-editor"],
+      "groupName": "monaco-editor",
+      "automerge": false
+    }
+  ]
+}

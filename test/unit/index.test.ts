@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
+import packageJson from '../../package.json' with { type: 'json' };
 import loader from '../../src/index.js';
 import type { LoaderConfig, Monaco } from '../../src/index.js';
 
@@ -98,6 +99,21 @@ describe('.init', () => {
       cspNonce: 'nonce-value',
       paths: { vs: 'https://example.com/primary/vs' },
       urlArgs: 'v=1',
+    });
+  });
+
+  test('loads the monaco-editor version that supplies the types by default', async () => {
+    const freshLoader = await importFreshLoader();
+    const monacoRequire = Object.assign(
+      (_dependencies: ['vs/editor/editor.main'], onSuccess: (loaded: Monaco) => void) => onSuccess(monaco),
+      { config: vi.fn(), reset: vi.fn() }
+    );
+    setGlobalRequire(monacoRequire);
+
+    await freshLoader.init();
+
+    expect(monacoRequire.config).toHaveBeenCalledWith({
+      paths: { vs: `https://cdn.jsdelivr.net/npm/monaco-editor@${packageJson.dependencies['monaco-editor']}/min/vs` },
     });
   });
 
