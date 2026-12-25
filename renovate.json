@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Renovate skips a forked repository unless a file with exactly this name (not renovate.jsonc) enables forkProcessing",
+  "description": "Where the Renovate app is installed for all repositories, it skips a fork unless a file with exactly this name (not renovate.jsonc) enables forkProcessing",
   "extends": ["github>WillBooster/willbooster-configs:renovate.jsonc"],
   "forkProcessing": "enabled"
 }
