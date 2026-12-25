@@ -7,6 +7,7 @@
     {
       "description": "The default runtime must have the version of the types in package.json",
       "customType": "regex",
+      "managerFilePatterns": ["/^src/index\\.ts$/"],
       "matchStrings": ["(?<depName>monaco-editor)@(?<currentValue>\\d+\\.\\d+\\.\\d+)/min/vs"],
       "datasourceTemplate": "npm"
     }
