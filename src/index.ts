@@ -56,7 +56,7 @@ const cancelationMessage = {
 
 const defaultConfig = {
   paths: {
-    vs: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.56.0/min/vs',
+    vs: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.58.0/min/vs',
   },
 } satisfies LoaderConfig;
 
