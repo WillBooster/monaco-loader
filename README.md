@@ -56,14 +56,31 @@ NOTE: For TypeScript type definitions, this package uses the [monaco-editor](htt
 This package tracks the latest maintained stack used by this repository:
 
 - Node.js 24 or later
-- `monaco-editor` 0.56.0
+- `monaco-editor` 0.58.0
 - Next.js 16 with React 19 for the integration app
 
 The `monaco-editor` peer dependency is pinned to the supported version so package managers surface unsupported upgrades.
 
-#### Upgrading to `monaco-editor` 0.56.0
+#### Upgrading to `monaco-editor` 0.58.0
 
-The default asset base URL now points at `monaco-editor` 0.56.0, so upgrading this package also upgrades the Monaco runtime your app loads. Review the [Monaco 0.56.0 breaking changes](https://github.com/microsoft/monaco-editor/blob/v0.56.0/CHANGELOG.md) before upgrading; most notably, `IOverlayWidgetPosition.stackOridinal` was renamed to `stackOrdinal`. To stay on 0.55.1, pin both the runtime assets and the type definitions: configure `loader.config({ paths: { vs: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs' } })` and keep `monaco-editor` 0.55.1 installed (e.g. via your package manager's override or resolution field), since this package's own `monaco-editor` dependency is pinned to 0.56.0.
+The default asset base URL points at `monaco-editor` 0.58.0, so upgrading this package also upgrades the Monaco runtime your app loads. Review the [Monaco changelog](https://github.com/microsoft/monaco-editor/blob/v0.58.0/CHANGELOG.md) before upgrading; most notably, Markdown rendered by the editor (e.g., hovers and suggestion details) no longer loads remote images unless the `markdownImages.allowedOrigins` editor option allows their origins.
+
+To stay on 0.56.0, pin both the runtime assets and the type definitions. Installing `monaco-editor` 0.56.0 in your app is not enough, because this package depends on exactly 0.58.0 and takes its types from there.
+
+1. Load the 0.56.0 assets: `loader.config({ paths: { vs: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.56.0/min/vs' } })`.
+2. Override the dependency of this package. With npm, add this to the `package.json` at the root of your project:
+
+   ```json
+   {
+     "overrides": {
+       "@willbooster/monaco-loader": {
+         "monaco-editor": "0.56.0"
+       }
+     }
+   }
+   ```
+
+   Other package managers use a different setting or file; see their documentation on overrides or resolutions.
 
 ### Introduction
 
