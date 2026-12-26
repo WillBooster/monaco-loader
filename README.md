@@ -68,7 +68,7 @@ The default asset base URL points at `monaco-editor` 0.58.0, so upgrading this p
 To stay on 0.56.0, pin both the runtime assets and the type definitions. Installing `monaco-editor` 0.56.0 in your app is not enough, because this package depends on exactly 0.58.0 and takes its types from there.
 
 1. Load the 0.56.0 assets: `loader.config({ paths: { vs: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.56.0/min/vs' } })`.
-2. Override the dependency of this package in the `package.json` at the root of your project. With npm:
+2. Override the dependency of this package. With npm, add this to the `package.json` at the root of your project:
 
    ```json
    {
@@ -80,7 +80,7 @@ To stay on 0.56.0, pin both the runtime assets and the type definitions. Install
    }
    ```
 
-   Other package managers have their own setting, such as `resolutions` in Yarn and `overrides` in pnpm and Bun.
+   Other package managers use a different setting or file; see their documentation on overrides or resolutions.
 
 ### Introduction
 
