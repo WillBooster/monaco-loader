@@ -80,6 +80,7 @@
   },
   "overrides": {
     "@semantic-release/npm": "npm:@willbooster/wb@26.0.2",
+    "@vitest/mocker": "4.1.12",
     "dompurify": "3.5.0"
   },
   "engines": {
